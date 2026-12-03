@@ -2,7 +2,7 @@
 
 > *"Documenting daily implementations, prompt designs, and agent architectures from the ground up."*
 
-Welcome! 👋 This repository is my personal collection of daily lab exercises, code walkthroughs, and architectural experiments built during the **Agentic AI Series**. Every day builds on the last, starting from a single API call and ending with a multi-path LangGraph workflow for a home bakery.
+Welcome! 👋 This repository is my personal collection of daily lab exercises, code walkthroughs, and architectural experiments built during the **Agentic AI Series**. Every day builds on the last, starting from a single API call and ending with a multi-agent team on Telegram for a home bakery.
 
 ---
 
@@ -83,6 +83,42 @@ Welcome! 👋 This repository is my personal collection of daily lab exercises, 
 
 ---
 
+### 🧑‍⚖️ Day 07 — VS Code, Hand-offs & Owner Approval
+
+- **Domain:** Sweet Crumbs two-role graph with owner approval · **Runs in VS Code**
+- **Key Learnings:**
+  * Moving from Colab to a real project: `.venv`, `.env`, `requirements.txt` and `.gitignore` before the first commit.
+  * When to split an agent, and handing work between roles through a validated `Order` in the shared state.
+  * Checkpoints and `interrupt()`: the graph pauses for the owner's yes/no and resumes with `Command(resume=...)`.
+  * Saving only approved orders to `data/orders.csv`.
+- **Direct Access:** [Read Day 7 Lab Notes ➔](DAY7/README.md) · [Open Day 7 Code ➔](DAY7/graph.py)
+
+---
+
+### 👥 Day 08 — An AI Workforce with a Supervisor
+
+- **Domain:** Sweet Crumbs Marketing + Sales & Support + Operations
+- **Key Learnings:**
+  * Designing roles from the owner's problems, with role cards and a shared-state contract (one writer per key).
+  * The **supervisor pattern**: code rules first, model judgement second.
+  * Keeping loops safe with `recursion_limit` and `GraphRecursionError`.
+  * Logging every decision to `team.log`, from enquiry to quote to approval to invoice.
+- **Direct Access:** [Read Day 8 Lab Notes ➔](DAY8/README.md) · [Open Day 8 Code ➔](DAY8/team.py)
+
+---
+
+### 🚀 Day 09 — Capstone: Your Team Meets the Real World
+
+- **Domain:** Sweet Crumbs on Telegram, Google Sheets and Gmail
+- **Key Learnings:**
+  * The Adapter idea: the Day 8 team stays unchanged while `bot.py`, Sheets and Gmail plug in around it.
+  * A Telegram bot with handlers, `async` / `await`, and `asyncio.to_thread` for the slow team run.
+  * Owner approval with inline **Approve / Decline** buttons identified by chat ID.
+  * Google Sheets through a service account and Gmail through an App Password, with a CSV fallback.
+- **Direct Access:** [Read Day 9 Lab Notes ➔](DAY9/README.md) · [Open Day 9 Code ➔](DAY9/bot.py)
+
+---
+
 ## 🎁 Bonus Labs
 
 ### 📄 Bonus A — PDF RAG with FAISS & OCR
@@ -107,6 +143,8 @@ Welcome! 👋 This repository is my personal collection of daily lab exercises, 
 4. Select **Runtime ➔ Run all** (`Ctrl + F9`).
 5. For Day 4, also approve the Google sign-in prompt so the notebook can create the Orders sheet.
 
+> **Days 7–9** run in VS Code, not Colab. Each of those folders has its own `requirements.txt` and `.env.example`; see the day's README.
+
 ### 🔹 Running Locally
 
 ```bash
@@ -121,7 +159,7 @@ cp .env.example .env
 # 3. Install packages & start
 pip install langchain langchain-groq langgraph chromadb gspread openai pydantic \
             sentence-transformers faiss-cpu pymupdf pytesseract pillow \
-            langchain-community wikipedia python-dotenv
+            langchain-community wikipedia python-dotenv python-telegram-bot
 jupyter notebook
 ```
 
@@ -137,6 +175,9 @@ jupyter notebook
 - **`DAY4/`** — `agenticAI_Day4.ipynb` · `README.md`
 - **`DAY5/`** — `agenticAI_Day5.ipynb` · `README.md`
 - **`DAY6/`** — `agenticAI_Day6.ipynb` · `README.md`
+- **`DAY7/`** — `tools.py` · `graph.py` · `app.py` · `requirements.txt` · `README.md`
+- **`DAY8/`** — `tools.py` · `agents.py` · `team.py` · `app.py` · `requirements.txt` · `README.md`
+- **`DAY9/`** — `bot.py` · `tools.py` · `agents.py` · `team.py` · `requirements.txt` · `README.md`
 - **`BONUS_RAG/`** — `RAG-2.ipynb` · `RAG_Working.html` · `README.md`
 - **`BONUS_LANGGRAPH_TOOLS/`** — `Langgraph_Chatbot_With_Tools.ipynb` · `README.md`
 
